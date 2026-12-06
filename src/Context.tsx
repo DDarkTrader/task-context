@@ -1,10 +1,20 @@
-import { ReactElement } from 'react';
+import { createContext, useContext, ReactElement } from 'react';
 
 type Theme = 'light' | 'dark';
 
-export function ThemeProvider(props: {
-    theme: Theme;
-    children: ReactElement;
-}) {}
+// Создаем контекст (по умолчанию 'light')
+const ThemeContext = createContext<Theme>('light');
 
-export function useTheme(): Theme {}
+// 1. Провайдер
+export function ThemeProvider(props: { theme: Theme; children: ReactElement }) {
+    return (
+        <ThemeContext.Provider value={props.theme}>
+            {props.children}
+        </ThemeContext.Provider>
+    );
+}
+
+// 2. Хук для получения темы
+export function useTheme(): Theme {
+    return useContext(ThemeContext);
+}
